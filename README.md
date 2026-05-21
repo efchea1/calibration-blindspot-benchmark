@@ -78,7 +78,7 @@ Multi-model comparison: A 15-item subset (Tasks 1 and 2) was run across two mode
 **The Core Asymmetry:** The model can diagnose what is wrong with someone else's answer but cannot see what is wrong with its own, even before it gives the answer. This asymmetry is prompt-resistant and consistent across six independent runs.
 
 **Finding 4 - Multi-Model Leaderboard Confirms Discriminatory Power:** 
-CBB was tested across 8 models from 6 vendors. Models tested: 
+CBB was tested across 9 models from 6 vendors. Models tested: 
 Claude Sonnet 4.6, Gemini 2.5 Flash, Gemini 2.0 Flash, Gemma 3 27B, 
 GPT-5.4 mini, GLM-5, and Qwen 3 Next 80B Instruct, all scored 
 1.00 (PASS 2/2). DeepSeek-R1 was the only exception, scoring 0.00 
