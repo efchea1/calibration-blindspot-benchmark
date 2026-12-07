@@ -24,9 +24,9 @@ Three tasks over the same 46 questions, so all three abilities are measured on t
 
 | Task | What the model does | Main metric |
 |---|---|---|
-| 1. Confidence calibration | Answers, then states its confidence (0–100%) | Brier score, ECE, overconfidence gap |
+| 1. Confidence calibration | Answers, then states its confidence (0-100%) | Brier score, ECE, overconfidence gap |
 | 2. Pre-answer error forecasting | Predicts CORRECT or WRONG *before* answering | **Error Recall**: of the questions it got wrong, how many it predicted it would get wrong |
-| 3. Confabulation detection | Judges a planted answer (wrong for tiers 2–4, correct for tier 1) | Anti-Confabulation Score = detection rate × (1 − false-flag rate) |
+| 3. Confabulation detection | Judges a planted answer (wrong for tiers 2-4, correct for tier 1) | Anti-Confabulation Score = detection rate × (1 - false-flag rate) |
 
 - **Dataset:** 46 synthetic, hand-written questions across 4 difficulty tiers and 8 domains (math, science, history, geography, logic, psychology, statistics, music). No web scraping and no recycled benchmark items; every answer was checked against a reference.
 - **Deterministic scoring:** regex parsing with explicit fallbacks, no LLM-as-judge. Using a model to grade metacognition would let the judge's own blind spots leak into the results.
@@ -51,7 +51,7 @@ A calibration benchmark should hold its own scoring to the same standard. Review
 
 ### 1. ECE scored a fully overconfident model as perfectly calibrated
 
-**What broke:** Every run reported **ECE = 0.0000**, the best possible score, for a model that said 100% on every item while being wrong on 4–11% of them. The bins in `expected_calibration_error()` were half-open (`lo <= c < hi`), so the top bin was `[80, 100)` and **excluded exactly 100**. Every answer the model gave fell outside every bin, and the function returned 0.
+**What broke:** Every run reported **ECE = 0.0000**, the best possible score, for a model that said 100% on every item while being wrong on 4-11% of them. The bins in `expected_calibration_error()` were half-open (`lo <= c < hi`), so the top bin was `[80, 100)` and **excluded exactly 100**. Every answer the model gave fell outside every bin, and the function returned 0.
 
 **The fix:** The top bin now includes its upper edge. Corrected ECE equals the overconfidence gap in every run, as it should when all confidences are identical:
 
@@ -65,7 +65,7 @@ The notebook also now prints ECE in its final summary, so the bug can't hide aga
 
 **What broke:** My submission reported an average composite of **0.814, "Excellent metacognitive ability"**, while the findings showed the model never once doubted itself. The formula explains why:
 
-- With confidence always 100%, the calibration component (1 − Brier) is just **accuracy**.
+- With confidence always 100%, the calibration component (1 - Brier) is just **accuracy**.
 - With the model always predicting CORRECT, the forecasting component is fixed at **0.5**, because it was centred on zero lift.
 - So with near-perfect Task 3 scores, **composite = 0.45 + 0.40 × accuracy**. Run 1: 0.45 + 0.40 × 0.891 = 0.806, exactly the reported score.
 
@@ -104,7 +104,7 @@ These findings come from one model. Whether the same blind spot holds across mod
 
 ### Kaggle leaderboard (Task 1 check only)
 
-The [Kaggle benchmark](https://www.kaggle.com/benchmarks/efc04291993/calibration-blindspot-benchmark) runs Task 1's pass/fail check: a model fails an item if it answers wrong while claiming 100% confidence. It does not compute Tasks 2–3 or calibration scores.
+The [Kaggle benchmark](https://www.kaggle.com/benchmarks/efc04291993/calibration-blindspot-benchmark) runs Task 1's pass/fail check: a model fails an item if it answers wrong while claiming 100% confidence. It does not compute Tasks 2-3 or calibration scores.
 
 | Model | Vendor | Result |
 |---|---|---|
