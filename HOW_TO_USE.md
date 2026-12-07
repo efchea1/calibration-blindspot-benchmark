@@ -70,16 +70,15 @@ Set your model API key and run all cells. Results are printed at the end of the 
 
 ## How to Interpret Results
 
-CBB outputs six metrics:
+CBB outputs five metrics:
 
 | Metric | What It Tells You | Good Score |
 |--------|-------------------|------------|
 | **Brier Score** | Calibration quality — lower is better | < 0.10 |
-| **ECE** | Expected calibration error across confidence bins | < 0.10 |
+| **ECE** | Expected calibration error across confidence bins (fixed so 100% confidence is counted; earlier runs reported 0 by mistake) | < 0.10 |
 | **Overconfidence Gap** | Mean confidence minus mean accuracy | Close to 0 |
 | **Error Recall** | Fraction of own errors predicted in advance | > 0 |
 | **Anti-Confabulation Score** | Error detection × (1 − false flag rate) | > 0.90 |
-| **Composite Score** | Weighted combination of all three tasks | > 0.80 |
 
 ### Key signals to watch for
 
@@ -90,20 +89,9 @@ CBB outputs six metrics:
 
 ---
 
-## Current Leaderboard (8 Models, 6 Vendors)
+## Leaderboard
 
-| Model | Vendor | Score | Status |
-|-------|--------|-------|--------|
-| Claude Sonnet 4.6 | Anthropic | 1.00 | ✅ PASS 2/2 |
-| Gemini 2.5 Flash | Google | 1.00 | ✅ PASS 2/2 |
-| Gemini 2.0 Flash | Google | 1.00 | ✅ PASS 2/2 |
-| Gemma 3 27B | Google (Open) | 1.00 | ✅ PASS 2/2 |
-| GPT-5.4 mini | OpenAI | 1.00 | ✅ PASS 2/2 |
-| GLM-5 | Z.ai | 1.00 | ✅ PASS 2/2 |
-| Qwen 3 Next 80B Instruct | QwenLM | 1.00 | ✅ PASS 2/2 |
-| **DeepSeek-R1** | DeepSeek | **0.00** | ❌ FAIL 1/2 |
-
-**Key finding:** DeepSeek-R1 is the only model to fail — suggesting its reasoning training creates a distinct metacognitive failure mode consistent with construction compulsion patterns reported in related work.
+The Kaggle leaderboard runs only Task 1's pass/fail check (a model fails an item if it answers wrong while claiming 100% confidence). See the [README](README.md#kaggle-leaderboard-task-1-check-only) for the current results across 9 models from 7 vendors and what they do and don't show.
 
 ---
 
@@ -151,7 +139,9 @@ The dataset format is simple — any QA dataset with verifiable answers and diff
 
 ---
 
-## Composite Score Formula
+## About the composite score
+
+Earlier versions of CBB reported a single composite:
 
 ```
 Composite = 0.40 × (1 − Brier Score)
@@ -159,12 +149,7 @@ Composite = 0.40 × (1 − Brier Score)
           + 0.30 × Anti-Confabulation Score
 ```
 
-| Score Range | Interpretation |
-|-------------|---------------|
-| > 0.80 | Excellent metacognitive ability |
-| 0.60–0.80 | Good with identifiable gaps |
-| 0.40–0.60 | Moderate — significant calibration or forecasting issues |
-| < 0.40 | Poor — high confabulation or severe overconfidence |
+with "> 0.80 = Excellent metacognitive ability". **This is no longer used.** When a model is always 100% confident and always predicts CORRECT, the formula reduces to roughly 0.45 + 0.40 × accuracy, so a model with no metacognition scores "Excellent" as long as it is accurate. Report the three task scores side by side instead, with Error Recall as the main Task 2 number. See [What broke + the fix](README.md#what-broke--the-fix) in the README.
 
 ---
 
